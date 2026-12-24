@@ -226,14 +226,14 @@ const DB = {
     {id:'DO-2054',nombre:'Carolina Ruiz Nieto',materia:'Estructuras de Datos',correo:'cruiz@uni.edu.co',cel:'300 000 0006'},
   ],
   estudiantes:[
-    {id:'EST-1023',nombre:'Mateo Salazar Quintero',programa:'Ingeniería de Software',semestre:7,correo:'msalazar@uni.edu.co',estado:'Activo'},
-    {id:'EST-1050',nombre:'María Fernanda López',programa:'Ingeniería de Software',semestre:7,correo:'mflopez@uni.edu.co',estado:'Activo'},
-    {id:'EST-1051',nombre:'Santiago Herrera Díaz',programa:'Ingeniería de Software',semestre:7,correo:'sherrera@uni.edu.co',estado:'Activo'},
-    {id:'EST-1052',nombre:'Valentina Ortiz Gómez',programa:'Ingeniería de Software',semestre:7,correo:'vortiz@uni.edu.co',estado:'Activo'},
-    {id:'EST-1053',nombre:'Juan David Mora',programa:'Ingeniería de Software',semestre:7,correo:'jdmora@uni.edu.co',estado:'Activo'},
-    {id:'EST-1054',nombre:'Daniela Rincón Pérez',programa:'Ingeniería de Software',semestre:6,correo:'drincon@uni.edu.co',estado:'Activo'},
+    {id:'EST-1023',nombre:'Mateo Salazar Quintero',programa:'Ingeniería de Software',semestre:7,correo:'msalazar@uni.edu.co',estado:'Activo',parcial:4.2,proyecto:4.4},
+    {id:'EST-1050',nombre:'María Fernanda López',programa:'Ingeniería de Software',semestre:7,correo:'mflopez@uni.edu.co',estado:'Activo',parcial:4.0,proyecto:4.4},
+    {id:'EST-1051',nombre:'Santiago Herrera Díaz',programa:'Ingeniería de Software',semestre:7,correo:'sherrera@uni.edu.co',estado:'Activo',parcial:3.6,proyecto:4.2},
+    {id:'EST-1052',nombre:'Valentina Ortiz Gómez',programa:'Ingeniería de Software',semestre:7,correo:'vortiz@uni.edu.co',estado:'Activo',parcial:4.7,proyecto:4.5},
+    {id:'EST-1053',nombre:'Juan David Mora',programa:'Ingeniería de Software',semestre:7,correo:'jdmora@uni.edu.co',estado:'Activo',parcial:3.2,proyecto:3.8},
+    {id:'EST-1054',nombre:'Daniela Rincón Pérez',programa:'Ingeniería de Software',semestre:6,correo:'drincon@uni.edu.co',estado:'Activo',parcial:3.9,proyecto:4.3},
     {id:'EST-1055',nombre:'Camilo Andrés Vega',programa:'Ingeniería Industrial',semestre:5,correo:'cvega@uni.edu.co',estado:'Inactivo'},
-    {id:'EST-1056',nombre:'Laura Sofía Mendoza',programa:'Ingeniería de Software',semestre:7,correo:'lmendoza@uni.edu.co',estado:'Activo'},
+    {id:'EST-1056',nombre:'Laura Sofía Mendoza',programa:'Ingeniería de Software',semestre:7,correo:'lmendoza@uni.edu.co',estado:'Activo',parcial:4.4,proyecto:4.0},
   ],
   microcurriculos:[
     {cod:'MC-ISW2',materia:'Ingeniería de Software II',programa:'Ingeniería de Software',creditos:3,docente:'Esteban Fuentes Lara',periodo:'2026-2'},
@@ -247,6 +247,16 @@ const DB = {
     {materia:'Estructuras de Datos',docente:'Carolina Ruiz Nieto',aula:'A-302',grupo:'1',dia:'Viernes',hora:'14:00 - 17:00'},
   ],
 };
+
+/* Materias que cursa el estudiante de la demo */
+const MIS_MATERIAS=[
+  {cod:'ISW2026',nombre:'Ingeniería de Software II',creditos:3,docente:'Esteban Fuentes Lara'},
+  {cod:'BD2025',nombre:'Bases de Datos',creditos:3,docente:'Laura Gómez Prieto'},
+  {cod:'POO204',nombre:'Programación O. O.',creditos:4,docente:'Andrés Martínez Soto'},
+  {cod:'EST210',nombre:'Estructuras de Datos',creditos:4,docente:'Carolina Ruiz Nieto'},
+];
+/* La definitiva del corte es el promedio del parcial y el proyecto */
+const definitiva=e=>((e.parcial+e.proyecto)/2).toFixed(1);
 
 /* Horario del estudiante (grilla) */
 const HORARIO = {
@@ -265,6 +275,8 @@ const MIS_ASIST = [
   {fecha:'2026-10-28',materia:'Ing. de Software II',estado:'Ausente',origen:'sensor'},
   {fecha:'2026-10-21',materia:'Ing. de Software II',estado:'Presente',origen:'sensor'},
 ];
+
+const cumplimiento=()=>Math.round(MIS_ASIST.filter(a=>a.estado==='Presente').length/MIS_ASIST.length*100)+'%';
 
 /* ============================ ROLES Y MENÚS ============================ */
 const SVG='width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
@@ -415,15 +427,15 @@ SCREENS.panel=function(){
   // estudiante
   return title('Bienvenido, Mateo','Ingeniería de Software · Semestre 7 · Periodo 2026-2')+
   `<div class="cards">
-    ${stat('📄','#e7f0fb','5','Materias inscritas')}
-    ${stat('📚','#e5f5ec','17','Créditos')}
-    ${stat('📍','#fdf2e2','92%','Mi asistencia')}
-    ${stat('⭐','#f0e9fb','4.3','Promedio')}
+    ${stat('📄','#e7f0fb',MIS_MATERIAS.length,'Materias inscritas')}
+    ${stat('📚','#e5f5ec',MIS_MATERIAS.reduce((t,m)=>t+m.creditos,0),'Créditos')}
+    ${stat('📍','#fdf2e2',cumplimiento(),'Mi asistencia')}
+    ${stat('⭐','#f0e9fb',definitiva(DB.estudiantes[0]),'Nota en Ing. de Software II')}
   </div>
   <div class="note">Tu próxima clase: <b>Ingeniería de Software II</b> hoy a las 08:00 en LAB-201.</div>
   ${tablePanel('Mis materias',['Código','Materia','Créditos','Docente'],
-    [['ISW2026','Ingeniería de Software II','3','Esteban Fuentes Lara'],['BD2025','Bases de Datos','3','Laura Gómez Prieto'],['POO204','Programación O. O.','4','Andrés Martínez Soto'],['EST210','Estructuras de Datos','4','Carolina Ruiz Nieto']],
-    m=>`<tr><td>${m[0]}</td><td><b>${m[1]}</b></td><td>${m[2]}</td><td>${m[3]}</td></tr>`)}`;
+    MIS_MATERIAS,
+    m=>`<tr><td>${m.cod}</td><td><b>${m.nombre}</b></td><td>${m.creditos}</td><td>${m.docente}</td></tr>`)}`;
 };
 function stat(ic,bg,val,lab){return `<div class="stat"><div class="s-ic" style="background:${bg}">${ic}</div><div class="s-val">${val}</div><div class="s-lab">${lab}</div></div>`;}
 
@@ -628,9 +640,9 @@ SCREENS.calificaciones=function(){
   tablePanel('Notas del corte',['Estudiante','Parcial','Proyecto','Definitiva','Acciones'],
     DB.estudiantes.filter(e=>e.programa==='Ingeniería de Software'&&e.estado==='Activo'),
     e=>`<tr><td><b>${e.nombre}</b></td>
-      <td><input style="width:60px;padding:5px;border:1px solid var(--line);border-radius:6px" value="${(3.5+Math.random()*1.4).toFixed(1)}"></td>
-      <td><input style="width:60px;padding:5px;border:1px solid var(--line);border-radius:6px" value="${(3.8+Math.random()*1.1).toFixed(1)}"></td>
-      <td><b>${(3.7+Math.random()*1.2).toFixed(1)}</b></td>
+      <td><input style="width:60px;padding:5px;border:1px solid var(--line);border-radius:6px" value="${e.parcial.toFixed(1)}"></td>
+      <td><input style="width:60px;padding:5px;border:1px solid var(--line);border-radius:6px" value="${e.proyecto.toFixed(1)}"></td>
+      <td><b>${definitiva(e)}</b></td>
       <td class="actions"><span class="badge b-ok">Aprobó</span></td></tr>`)+
   `<button class="btn btn-p" onclick="avisoNoGuarda()">Guardar calificaciones</button>`;
 };
@@ -697,7 +709,7 @@ SCREENS.mis_asistencias=function(){
     ${stat('📅','#e7f0fb',MIS_ASIST.length,'Clases registradas')}
     ${stat('✅','#e5f5ec',pres,'Asistencias')}
     ${stat('❌','#fbe9e7',MIS_ASIST.length-pres,'Inasistencias')}
-    ${stat('📊','#f0e9fb',Math.round(pres/MIS_ASIST.length*100)+'%','Cumplimiento')}
+    ${stat('📊','#f0e9fb',cumplimiento(),'Cumplimiento')}
   </div>`+
   tablePanel('Historial de asistencia',['Fecha','Materia','Origen','Estado'],MIS_ASIST,
     a=>`<tr><td>${a.fecha}</td><td>${a.materia}</td>
