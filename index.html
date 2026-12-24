@@ -151,6 +151,7 @@
     <div class="login-foot">
       &copy; 2026 Sistema Académico
       <div style="margin-top:4px;font-size:11.5px;color:#9aa6b6">Desarrollado por Jean Caicedo</div>
+      <div style="margin-top:4px;font-size:11.5px;">Prototipo con datos de ejemplo: las personas son inventadas y los formularios no guardan.</div>
     </div>
   </div>
 </div>
@@ -353,12 +354,15 @@ function tablePanel(titleTxt,cols,rows,renderRow,toolbarHtml){
     <div class="panel-b flush"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(renderRow).join('')}</tbody></table></div></div>`;
 }
-function toast(msg){
+function toast(msg,ic='✅'){
   const t=document.getElementById('toast');
-  t.innerHTML='✅ '+msg;t.classList.add('show');
+  t.innerHTML=ic+' '+msg;t.classList.add('show');
   clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2600);
 }
-function saveForm(e,msg){e.preventDefault();toast(msg||'Registro guardado correctamente');go(e.target.dataset.back);return false;}
+/* No hay backend: los formularios solo muestran el flujo y lo dicen antes y después de enviar */
+const AVISO_FORM='<div class="note" style="margin-top:0">Este es un prototipo: el formulario <b>no guarda los datos</b>. No escribas información real.</div>';
+function avisoNoGuarda(){toast('Prototipo: los datos no se guardaron','ℹ️');}
+function saveForm(e){e.preventDefault();avisoNoGuarda();go(e.target.dataset.back);return false;}
 
 /* ============================ PANTALLAS ============================ */
 const SCREENS={};
@@ -434,7 +438,8 @@ SCREENS.estudiantes=function(){
 };
 SCREENS.form_estudiante=function(){
   return title('Nuevo estudiante','Registrar un estudiante en el sistema')+
-  `<div class="panel"><div class="panel-b"><form data-back="estudiantes" onsubmit="return saveForm(event,'Estudiante registrado correctamente')">
+  `<div class="panel"><div class="panel-b"><form data-back="estudiantes" onsubmit="return saveForm(event)">
+    ${AVISO_FORM}
     <div class="form-grid">
       <div class="field"><label>Tipo de documento</label><select><option>Cédula de ciudadanía</option><option>Tarjeta de identidad</option><option>Cédula de extranjería</option></select></div>
       <div class="field"><label>Número de documento</label><input required placeholder="1.045.xxx.xxx"></div>
@@ -463,7 +468,7 @@ SCREENS.form_docente=function(){
   return title('Nuevo docente','Registrar un docente')+genericForm('docentes',[
     ['Nombres','input'],['Apellidos','input'],['Documento','input'],['Correo','input'],['Celular','input'],
     ['Materia que dicta','select',DB.materias.map(m=>m.nombre)]
-  ],'Docente registrado correctamente');
+  ]);
 };
 SCREENS.coordinadores=function(){
   return title('Coordinadores','Coordinadores de programa')+
@@ -476,7 +481,7 @@ SCREENS.form_coordinador=function(){
   return title('Nuevo coordinador','Registrar un coordinador de programa')+genericForm('coordinadores',[
     ['Nombres','input'],['Apellidos','input'],['Documento','input'],['Correo','input'],['Celular','input'],
     ['Programa','select',DB.programas.map(p=>p.nombre)]
-  ],'Coordinador registrado correctamente');
+  ]);
 };
 SCREENS.facultades=function(){
   return title('Facultades','Estructura académica - facultades')+
@@ -485,7 +490,7 @@ SCREENS.facultades=function(){
     <td class="actions"><button class="btn-link" onclick="go('form_facultad')">Editar</button></td></tr>`,
     toolbar('Buscar facultad...',{label:'Nueva facultad',fn:"go('form_facultad')"}));
 };
-SCREENS.form_facultad=function(){return title('Nueva facultad','')+genericForm('facultades',[['Nombre de la facultad','input'],['Decano','input'],['Número de programas','input']],'Facultad registrada');};
+SCREENS.form_facultad=function(){return title('Nueva facultad','')+genericForm('facultades',[['Nombre de la facultad','input'],['Decano','input'],['Número de programas','input']]);};
 SCREENS.programas=function(){
   return title('Programas','Programas académicos ofrecidos')+
   tablePanel('Programas',['Código','Programa','Facultad','Créditos','Acciones'],DB.programas,
@@ -493,7 +498,7 @@ SCREENS.programas=function(){
     <td class="actions"><button class="btn-link" onclick="go('form_programa')">Editar</button></td></tr>`,
     toolbar('Buscar programa...',{label:'Nuevo programa',fn:"go('form_programa')"}));
 };
-SCREENS.form_programa=function(){return title('Nuevo programa','')+genericForm('programas',[['Nombre del programa','input'],['Facultad','select',DB.facultades.map(f=>f.nombre)],['Número de créditos','input']],'Programa registrado');};
+SCREENS.form_programa=function(){return title('Nuevo programa','')+genericForm('programas',[['Nombre del programa','input'],['Facultad','select',DB.facultades.map(f=>f.nombre)],['Número de créditos','input']]);};
 SCREENS.materias=function(){
   return title('Materias','Catálogo de materias')+
   tablePanel('Materias',['Código','Materia','Créditos','Acciones'],DB.materias,
@@ -501,7 +506,7 @@ SCREENS.materias=function(){
     <td class="actions"><button class="btn-link" onclick="go('form_materia')">Editar</button></td></tr>`,
     toolbar('Buscar materia...',{label:'Nueva materia',fn:"go('form_materia')"}));
 };
-SCREENS.form_materia=function(){return title('Nueva materia','')+genericForm('materias',[['Código','input'],['Nombre de la materia','input'],['Número de créditos','input']],'Materia registrada');};
+SCREENS.form_materia=function(){return title('Nueva materia','')+genericForm('materias',[['Código','input'],['Nombre de la materia','input'],['Número de créditos','input']]);};
 SCREENS.aulas=function(){
   return title('Aulas y sensores','Espacios físicos y sus sensores de asistencia')+
   tablePanel('Aulas',['Código','Nombre','Sede','Sensor','Estado','Acciones'],DB.aulas,
@@ -510,10 +515,11 @@ SCREENS.aulas=function(){
     <td class="actions"><button class="btn-link" onclick="go('form_aula')">Editar</button></td></tr>`,
     toolbar('Buscar aula...',{label:'Nueva aula',fn:"go('form_aula')"}));
 };
-SCREENS.form_aula=function(){return title('Nueva aula','')+genericForm('aulas',[['Código','input'],['Nombre del aula','input'],['Sede','input'],['Código del sensor','input']],'Aula registrada');};
+SCREENS.form_aula=function(){return title('Nueva aula','')+genericForm('aulas',[['Código','input'],['Nombre del aula','input'],['Sede','input'],['Código del sensor','input']]);};
 
-function genericForm(back,fields,msg){
-  return `<div class="panel"><div class="panel-b"><form data-back="${back}" onsubmit="return saveForm(event,'${msg}')">
+function genericForm(back,fields){
+  return `<div class="panel"><div class="panel-b"><form data-back="${back}" onsubmit="return saveForm(event)">
+    ${AVISO_FORM}
     <div class="form-grid">
       ${fields.map(f=>`<div class="field"><label>${f[0]}</label>${
         f[1]==='select'?`<select>${f[2].map(o=>`<option>${o}</option>`).join('')}</select>`:
@@ -533,7 +539,8 @@ SCREENS.microcurriculos=function(){
 };
 SCREENS.form_microcurriculo=function(){
   return title('Nuevo microcurrículo','Registrar el contenido programático de una materia')+
-  `<div class="panel"><div class="panel-b"><form data-back="microcurriculos" onsubmit="return saveForm(event,'Microcurrículo guardado')">
+  `<div class="panel"><div class="panel-b"><form data-back="microcurriculos" onsubmit="return saveForm(event)">
+    ${AVISO_FORM}
     <div class="form-grid">
       <div class="field"><label>Programa</label><select>${DB.programas.map(p=>`<option>${p.nombre}</option>`).join('')}</select></div>
       <div class="field"><label>Materia</label><select>${DB.materias.map(m=>`<option>${m.nombre}</option>`).join('')}</select></div>
@@ -575,7 +582,8 @@ SCREENS.carga=function(){
 };
 SCREENS.form_carga=function(){
   return title('Nueva asignación de carga','')+
-  `<div class="panel"><div class="panel-b"><form data-back="carga" onsubmit="return saveForm(event,'Asignación guardada')">
+  `<div class="panel"><div class="panel-b"><form data-back="carga" onsubmit="return saveForm(event)">
+    ${AVISO_FORM}
     <div class="form-grid">
       <div class="field"><label>Materia</label><select>${DB.materias.map(m=>`<option>${m.nombre}</option>`).join('')}</select></div>
       <div class="field"><label>Docente</label><select>${DB.docentes.map(d=>`<option>${d.nombre}</option>`).join('')}</select></div>
@@ -616,6 +624,7 @@ SCREENS.calificaciones=function(){
   return title('Calificaciones','Ingeniería de Software II · Grupo 1')+
   `<div class="toolbar"><div class="field" style="max-width:280px"><label>Materia</label><select><option>Ingeniería de Software II - Grupo 1</option></select></div>
    <div class="field" style="max-width:180px"><label>Corte</label><select><option>Tercer corte</option><option>Segundo corte</option><option>Primer corte</option></select></div></div>`+
+  AVISO_FORM+
   tablePanel('Notas del corte',['Estudiante','Parcial','Proyecto','Definitiva','Acciones'],
     DB.estudiantes.filter(e=>e.programa==='Ingeniería de Software'&&e.estado==='Activo'),
     e=>`<tr><td><b>${e.nombre}</b></td>
@@ -623,7 +632,7 @@ SCREENS.calificaciones=function(){
       <td><input style="width:60px;padding:5px;border:1px solid var(--line);border-radius:6px" value="${(3.8+Math.random()*1.1).toFixed(1)}"></td>
       <td><b>${(3.7+Math.random()*1.2).toFixed(1)}</b></td>
       <td class="actions"><span class="badge b-ok">Aprobó</span></td></tr>`)+
-  `<button class="btn btn-p" onclick="toast('Calificaciones guardadas')">Guardar calificaciones</button>`;
+  `<button class="btn btn-p" onclick="avisoNoGuarda()">Guardar calificaciones</button>`;
 };
 
 /* ---- ASISTENCIA (módulo estrella, con sensor) ---- */
