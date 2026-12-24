@@ -150,7 +150,7 @@
     <div class="roles" id="roleGrid"></div>
     <div class="login-foot">
       &copy; 2026 Sistema Académico
-      <div style="margin-top:4px;font-size:11.5px;color:#9aa6b6">Desarrollado por Jean Carlos Julio Caicedo</div>
+      <div style="margin-top:4px;font-size:11.5px;color:#9aa6b6">Desarrollado por Jean Caicedo</div>
     </div>
   </div>
 </div>
@@ -185,6 +185,7 @@
 
 <script>
 /* ============================ DATOS (mock) ============================ */
+/* Todas las personas, celulares, correos y horarios son inventados. */
 const DB = {
   facultades:[
     {cod:'F01',nombre:'Facultad de Ingeniería',programas:3,decano:'Ing. Patricia Salcedo'},
@@ -214,17 +215,17 @@ const DB = {
     {cod:'B-105',nombre:'Aula 105 - Bloque B',sede:'Sede Norte',sensor:'SA-105'},
   ],
   coordinadores:[
-    {id:'CO-1001',nombre:'Diana Restrepo Vargas',programa:'Ingeniería de Software',correo:'drestrepo@uni.edu.co',cel:'300 441 2290'},
-    {id:'CO-1002',nombre:'Óscar Peña Mejía',programa:'Ingeniería Industrial',correo:'opena@uni.edu.co',cel:'301 552 7781'},
+    {id:'CO-1001',nombre:'Diana Restrepo Vargas',programa:'Ingeniería de Software',correo:'drestrepo@uni.edu.co',cel:'300 000 0001'},
+    {id:'CO-1002',nombre:'Óscar Peña Mejía',programa:'Ingeniería Industrial',correo:'opena@uni.edu.co',cel:'300 000 0002'},
   ],
   docentes:[
-    {id:'DO-2051',nombre:'Ronald Castro Urueta',materia:'Ingeniería de Software II',correo:'rcastro@uni.edu.co',cel:'300 118 4420'},
-    {id:'DO-2052',nombre:'Laura Gómez Prieto',materia:'Bases de Datos',correo:'lgomez@uni.edu.co',cel:'312 004 9912'},
-    {id:'DO-2053',nombre:'Andrés Martínez Soto',materia:'Programación O. O.',correo:'amartinez@uni.edu.co',cel:'305 889 1123'},
-    {id:'DO-2054',nombre:'Carolina Ruiz Nieto',materia:'Estructuras de Datos',correo:'cruiz@uni.edu.co',cel:'318 220 3345'},
+    {id:'DO-2051',nombre:'Esteban Fuentes Lara',materia:'Ingeniería de Software II',correo:'efuentes@uni.edu.co',cel:'300 000 0003'},
+    {id:'DO-2052',nombre:'Laura Gómez Prieto',materia:'Bases de Datos',correo:'lgomez@uni.edu.co',cel:'300 000 0004'},
+    {id:'DO-2053',nombre:'Andrés Martínez Soto',materia:'Programación O. O.',correo:'amartinez@uni.edu.co',cel:'300 000 0005'},
+    {id:'DO-2054',nombre:'Carolina Ruiz Nieto',materia:'Estructuras de Datos',correo:'cruiz@uni.edu.co',cel:'300 000 0006'},
   ],
   estudiantes:[
-    {id:'EST-1023',nombre:'Jean Carlos Julio Caicedo',programa:'Ingeniería de Software',semestre:7,correo:'jjulio@uni.edu.co',estado:'Activo'},
+    {id:'EST-1023',nombre:'Mateo Salazar Quintero',programa:'Ingeniería de Software',semestre:7,correo:'msalazar@uni.edu.co',estado:'Activo'},
     {id:'EST-1050',nombre:'María Fernanda López',programa:'Ingeniería de Software',semestre:7,correo:'mflopez@uni.edu.co',estado:'Activo'},
     {id:'EST-1051',nombre:'Santiago Herrera Díaz',programa:'Ingeniería de Software',semestre:7,correo:'sherrera@uni.edu.co',estado:'Activo'},
     {id:'EST-1052',nombre:'Valentina Ortiz Gómez',programa:'Ingeniería de Software',semestre:7,correo:'vortiz@uni.edu.co',estado:'Activo'},
@@ -234,25 +235,25 @@ const DB = {
     {id:'EST-1056',nombre:'Laura Sofía Mendoza',programa:'Ingeniería de Software',semestre:7,correo:'lmendoza@uni.edu.co',estado:'Activo'},
   ],
   microcurriculos:[
-    {cod:'MC-ISW2',materia:'Ingeniería de Software II',programa:'Ingeniería de Software',creditos:3,docente:'Ronald Castro Urueta',periodo:'2026-2'},
+    {cod:'MC-ISW2',materia:'Ingeniería de Software II',programa:'Ingeniería de Software',creditos:3,docente:'Esteban Fuentes Lara',periodo:'2026-2'},
     {cod:'MC-BD',materia:'Bases de Datos',programa:'Ingeniería de Software',creditos:3,docente:'Laura Gómez Prieto',periodo:'2026-2'},
     {cod:'MC-POO',materia:'Programación O. O.',programa:'Ingeniería de Software',creditos:4,docente:'Andrés Martínez Soto',periodo:'2026-2'},
   ],
   carga:[
-    {materia:'Ingeniería de Software II',docente:'Ronald Castro Urueta',aula:'LAB-201',grupo:'1',dia:'Martes',hora:'18:00 - 21:00'},
-    {materia:'Bases de Datos',docente:'Laura Gómez Prieto',aula:'A-301',grupo:'1',dia:'Lunes',hora:'16:00 - 19:00'},
-    {materia:'Programación O. O.',docente:'Andrés Martínez Soto',aula:'LAB-202',grupo:'2',dia:'Miércoles',hora:'18:00 - 21:00'},
-    {materia:'Estructuras de Datos',docente:'Carolina Ruiz Nieto',aula:'A-302',grupo:'1',dia:'Jueves',hora:'16:00 - 19:00'},
+    {materia:'Ingeniería de Software II',docente:'Esteban Fuentes Lara',aula:'LAB-201',grupo:'1',dia:'Miércoles',hora:'08:00 - 11:00'},
+    {materia:'Bases de Datos',docente:'Laura Gómez Prieto',aula:'A-301',grupo:'1',dia:'Martes',hora:'10:00 - 13:00'},
+    {materia:'Programación O. O.',docente:'Andrés Martínez Soto',aula:'LAB-202',grupo:'2',dia:'Jueves',hora:'08:00 - 11:00'},
+    {materia:'Estructuras de Datos',docente:'Carolina Ruiz Nieto',aula:'A-302',grupo:'1',dia:'Viernes',hora:'14:00 - 17:00'},
   ],
 };
 
 /* Horario del estudiante (grilla) */
 const HORARIO = {
-  'Lunes':[{h:'16:00',t:'Bases de Datos',a:'A-301',c:'#e7f0fb'}],
-  'Martes':[{h:'18:00',t:'Ing. de Software II',a:'LAB-201',c:'#e5f5ec'}],
-  'Miércoles':[{h:'18:00',t:'Programación O. O.',a:'LAB-202',c:'#fdf2e2'}],
-  'Jueves':[{h:'16:00',t:'Estructuras de Datos',a:'A-302',c:'#f0e9fb'}],
-  'Viernes':[],
+  'Lunes':[],
+  'Martes':[{h:'10:00',t:'Bases de Datos',a:'A-301',c:'#e7f0fb'}],
+  'Miércoles':[{h:'08:00',t:'Ing. de Software II',a:'LAB-201',c:'#e5f5ec'}],
+  'Jueves':[{h:'08:00',t:'Programación O. O.',a:'LAB-202',c:'#fdf2e2'}],
+  'Viernes':[{h:'14:00',t:'Estructuras de Datos',a:'A-302',c:'#f0e9fb'}],
 };
 
 /* Asistencias del estudiante */
@@ -269,8 +270,8 @@ const SVG='width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="curren
 const ROLES = {
   admin:{label:'Administrador', nombre:'Administrador del sistema', ic:`<svg ${SVG}><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/></svg>`},
   coordinador:{label:'Coordinador', nombre:'Diana Restrepo Vargas', ic:`<svg ${SVG}><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>`},
-  docente:{label:'Docente', nombre:'Ronald Castro Urueta', ic:`<svg ${SVG}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H18"/></svg>`},
-  estudiante:{label:'Estudiante', nombre:'Jean Carlos Julio Caicedo', ic:`<svg ${SVG}><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c0 1.1 2.2 2 5 2s5-.9 5-2v-4.5"/><path d="M21 9.5V13"/></svg>`},
+  docente:{label:'Docente', nombre:'Esteban Fuentes Lara', ic:`<svg ${SVG}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H18"/></svg>`},
+  estudiante:{label:'Estudiante', nombre:'Mateo Salazar Quintero', ic:`<svg ${SVG}><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c0 1.1 2.2 2 5 2s5-.9 5-2v-4.5"/><path d="M21 9.5V13"/></svg>`},
 };
 const MENUS = {
   admin:[
@@ -396,28 +397,28 @@ SCREENS.panel=function(){
       c=>`<tr><td><b>${c.materia}</b></td><td>${c.docente}</td><td>${c.aula}</td><td>${c.dia}</td><td>${c.hora}</td></tr>`)}`;
   }
   if(r==='docente'){
-    return title('Panel del docente','Docente: Ronald Castro Urueta')+
+    return title('Panel del docente','Docente: Esteban Fuentes Lara')+
     `<div class="cards">
       ${stat('📄','#e7f0fb','3','Materias asignadas')}
       ${stat('🎓','#e5f5ec','28','Estudiantes')}
       ${stat('📍','#fdf2e2','15','Clases registradas')}
       ${stat('✔️','#f0e9fb','92%','Asistencia promedio')}
     </div>
-    <div class="note">Tienes una clase hoy: <b>Ingeniería de Software II</b> · 18:00 · LAB-201. Puedes registrar la asistencia desde el menú <b>Registrar asistencia</b>.</div>
-    ${tablePanel('Mi carga académica',['Materia','Grupo','Aula','Día','Hora'],DB.carga.filter(c=>c.docente==='Ronald Castro Urueta'),
+    <div class="note">Tienes una clase hoy: <b>Ingeniería de Software II</b> · 08:00 · LAB-201. Puedes registrar la asistencia desde el menú <b>Registrar asistencia</b>.</div>
+    ${tablePanel('Mi carga académica',['Materia','Grupo','Aula','Día','Hora'],DB.carga.filter(c=>c.docente==='Esteban Fuentes Lara'),
       c=>`<tr><td><b>${c.materia}</b></td><td>${c.grupo}</td><td>${c.aula}</td><td>${c.dia}</td><td>${c.hora}</td></tr>`)}`;
   }
   // estudiante
-  return title('Bienvenido, Jean','Ingeniería de Software · Semestre 7 · Periodo 2026-2')+
+  return title('Bienvenido, Mateo','Ingeniería de Software · Semestre 7 · Periodo 2026-2')+
   `<div class="cards">
     ${stat('📄','#e7f0fb','5','Materias inscritas')}
     ${stat('📚','#e5f5ec','17','Créditos')}
     ${stat('📍','#fdf2e2','92%','Mi asistencia')}
     ${stat('⭐','#f0e9fb','4.3','Promedio')}
   </div>
-  <div class="note">Tu próxima clase: <b>Ingeniería de Software II</b> hoy a las 18:00 en LAB-201.</div>
+  <div class="note">Tu próxima clase: <b>Ingeniería de Software II</b> hoy a las 08:00 en LAB-201.</div>
   ${tablePanel('Mis materias',['Código','Materia','Créditos','Docente'],
-    [['ISW2026','Ingeniería de Software II','3','Ronald Castro Urueta'],['BD2025','Bases de Datos','3','Laura Gómez Prieto'],['POO204','Programación O. O.','4','Andrés Martínez Soto'],['EST210','Estructuras de Datos','4','Carolina Ruiz Nieto']],
+    [['ISW2026','Ingeniería de Software II','3','Esteban Fuentes Lara'],['BD2025','Bases de Datos','3','Laura Gómez Prieto'],['POO204','Programación O. O.','4','Andrés Martínez Soto'],['EST210','Estructuras de Datos','4','Carolina Ruiz Nieto']],
     m=>`<tr><td>${m[0]}</td><td><b>${m[1]}</b></td><td>${m[2]}</td><td>${m[3]}</td></tr>`)}`;
 };
 function stat(ic,bg,val,lab){return `<div class="stat"><div class="s-ic" style="background:${bg}">${ic}</div><div class="s-val">${val}</div><div class="s-lab">${lab}</div></div>`;}
@@ -551,7 +552,7 @@ SCREENS.ver_microcurriculo=function(){
   `<div class="grid2">
     <div class="panel"><div class="panel-h"><h3>Información general</h3></div><div class="panel-b">
       ${kv('Materia','Ingeniería de Software II')}${kv('Programa','Ingeniería de Software')}${kv('Créditos','3')}
-      ${kv('Docente','Ronald Castro Urueta')}${kv('Naturaleza','Teórico-práctica')}${kv('Departamento','Ingeniería de Sistemas')}
+      ${kv('Docente','Esteban Fuentes Lara')}${kv('Naturaleza','Teórico-práctica')}${kv('Departamento','Ingeniería de Sistemas')}
     </div></div>
     <div class="panel"><div class="panel-h"><h3>Evaluación</h3></div><div class="panel-b">
       ${kv('Primer parcial','30%')}${kv('Segundo parcial','30%')}${kv('Proyecto final','40%')}
@@ -581,7 +582,7 @@ SCREENS.form_carga=function(){
       <div class="field"><label>Aula</label><select>${DB.aulas.map(a=>`<option>${a.cod}</option>`).join('')}</select></div>
       <div class="field"><label>Grupo</label><input value="1"></div>
       <div class="field"><label>Día</label><select><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select></div>
-      <div class="field"><label>Hora</label><input placeholder="18:00 - 21:00"></div>
+      <div class="field"><label>Hora</label><input placeholder="08:00 - 11:00"></div>
     </div>
     <div class="form-actions"><button type="button" class="btn btn-s" onclick="go('carga')">Cancelar</button><button class="btn btn-p">Guardar</button></div>
   </form></div></div>`;
@@ -589,7 +590,7 @@ SCREENS.form_carga=function(){
 SCREENS.horarios=function(){
   return title('Horarios','Consulta de horarios de docentes y estudiantes')+
   `<div class="toolbar"><div class="field" style="max-width:260px"><label>Ver horario de</label>
-    <select><option>Grupo 1 - Ingeniería de Software II</option><option>Docente Ronald Castro</option><option>Estudiante Jean Julio</option></select></div></div>`+
+    <select><option>Grupo 1 - Ingeniería de Software II</option><option>Docente Esteban Fuentes</option><option>Estudiante Mateo Salazar</option></select></div></div>`+
   scheduleGrid();
 };
 
@@ -599,7 +600,7 @@ SCREENS.mi_horario=function(){
 };
 function scheduleGrid(){
   const dias=['Lunes','Martes','Miércoles','Jueves','Viernes'];
-  const horas=['14:00','16:00','18:00','20:00'];
+  const horas=['08:00','10:00','12:00','14:00'];
   let body='';
   horas.forEach(h=>{
     body+=`<tr><td style="background:#f6f8fb;font-weight:600">${h}</td>`;
